@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>薄荷绿圣诞 · Merry Christmas</title>
+<meta name="robots" content="noindex,nofollow"><title>星蓝圣诞 · Merry Christmas</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 58%,#91cfac 0%,#bce8cb 38%,#e1f6e5 81%);color:#e3f4ff;font:13px system-ui;overflow:hidden;user-select:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 58%,#0b295b 0%,#04122d 38%,#010615 81%);color:#e3f4ff;font:13px system-ui;overflow:hidden;user-select:none}
 canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 header,footer{position:fixed;width:100%;text-align:center;pointer-events:none}header{top:4%}
 header{top:1%;height:14%;filter:drop-shadow(0 3px 2px #305393) drop-shadow(0 0 6px #6daaff)}
@@ -152,11 +152,11 @@ dialog button{background:#caeaff;color:#102445}
   "recipient": "小椿",
   "greeting": "Dear 小椿",
   "paragraphs": [
-    "很高兴在还是学生的生涯遇见你，我们一起创造了专属北方的美好回忆～",
+    "很高兴在还是学生的生涯遇见你，我们一起创造了专属港硕的美好回忆～",
     "在我眼里你一直是个细腻善良又很会共情的小女孩，有着察觉细微情绪的能力，也有一种让人相处起来很舒服的温柔。只是我希望有时候，你也能把这份细腻和善意多分给自己一点。",
-    "在平安夜和圣诞节交际，希望wuli小天使能继续适应社会，从容应对，如果独处感到寂寞的话，就打开我这封信看一看吧～"
+    "马上要到圣诞节的夜晚，希望wuli小天使能继续适应社会，从容应对，信任自己，如果以后上班感到压力的话，就打开我这封信看一看吧～"
   ],
-  "closing": "merry Christmas and best wishes for you💗",
+  "closing": "merry Christmas and best wishes for you💚",
   "sender": "",
   "wishes": [
     "万事胜意",
@@ -247,13 +247,13 @@ for(let i=0;i<480;i++){
 const sky=document.createElement('canvas');sky.width=1800;sky.height=1100;
 const g=sky.getContext('2d');
 for(let i=0;i<3600;i++){
- g.fillStyle='rgba(255,255,240,'+(.12+.6*rnd())+')';g.fillRect(rnd()*1800,rnd()*1100,1+rnd(),1+rnd())
+ g.fillStyle='rgba(180,221,255,'+(.12+.6*rnd())+')';g.fillRect(rnd()*1800,rnd()*1100,1+rnd(),1+rnd())
 }
 g.transform(1,0,-.46,1,0,0);
 for(let j=0;j<2;j++)for(let x=0;x<2200;x++){
  const y=420+85*sin(x*.006+j)+24*sin(x*.015)+11*sin(x*.032)+j*45;
  const a=g.createLinearGradient(0,y-230-140*rnd(),0,y+32);
- a.addColorStop(0,'transparent');a.addColorStop(.65,j?'#64ae89':'#80cca9');a.addColorStop(.88,j?'#baf2bb':'#f5ffe0');a.addColorStop(1,'transparent');
+ a.addColorStop(0,'transparent');a.addColorStop(.65,j?'#4644af':'#2468a0');a.addColorStop(.88,j?'#7367cf':'#31eadc');a.addColorStop(1,'transparent');
  g.globalAlpha=(.035+.22*rnd()**3)*(.65+.35*sin(x*.021));g.fillStyle=a;g.fillRect(x,y-410,2,450)
 }
 let W,H,S,C,time=0,angle=0,zoom=1,target=0,mix=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -329,7 +329,7 @@ function draw(){
  const join=smooth((intro+1.15)/1.15),light=smooth((intro+2.22)/.48);
  ctx.globalAlpha=.42*k*join;
  ctx.drawImage(treeLights[0],-scale*.51,scale*.436,scale*1.02,scale*.17);
- ctx.globalCompositeOperation='source-over';if(intro>=0)for(const p of particles){
+ if(intro>=0)for(const p of particles){
   const reveal=p.ribbon!==undefined?clamp((p.ribbon-h)*120+1):clamp((p.y+.555-h*1.11)*14);
   if(!reveal)continue;
   const x=k*p.x+m*p.X,z=k*p.z+m*p.Z,depth=x*B+z*A;
@@ -339,7 +339,7 @@ function draw(){
   ctx.drawImage(treeLights[p.color],X-size/2,Y-size/2,size,size);
   if(p.color===4&&pulse>.78)spark(X,Y,size*.57,'#ffdd96')
  }
- ctx.globalCompositeOperation='lighter';const orbit=h*26+angle,rad=(.022+.398*h)*clamp(h*18),depth=rad*sin(orbit),f=scale/(1-depth*.26);
+ const orbit=h*26+angle,rad=(.022+.398*h)*clamp(h*18),depth=rad*sin(orbit),f=scale/(1-depth*.26);
  const rise=smooth((intro+2.35)/1.25);
  ctx.translate(join*rad*cos(orbit)*f+sin(join*PI)*S*.14,join*(-.517+.96*h+depth*.025)*f-(1-join)*(H*.056+S*(.06+.19*rise)));
  const flash=Math.pow(Math.max(0,cos((time-1.2)*1.85)),18);
