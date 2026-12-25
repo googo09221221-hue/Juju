@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>暖粉圣诞 · Pink Christmas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 58%,#602039 0%,#2a0c20 38%,#10050e 81%);color:#fde5ec;font:13px system-ui;overflow:hidden;user-select:none}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;width:100%;text-align:center;pointer-events:none}header{top:4%}
+header{top:1%;height:14%;filter:drop-shadow(0 3px 2px #8c3750) drop-shadow(0 0 6px #f4789c)}
+svg{height:100%;max-width:94vw;overflow:visible}
+footer{bottom:max(3%,env(safe-area-inset-bottom));color:#deb3c0;font-size:11px;letter-spacing:.12em}
+nav{display:flex;align-items:center;width:max-content;margin:0 auto 12px;background:#340c18bb;border:1px solid #f8a9c045;border-radius:40px;padding:5px;pointer-events:auto;backdrop-filter:blur(12px)}
+button{font:13px system-ui;background:none;color:#fde0e9;border:none;padding:10px 12px;cursor:pointer;border-radius:32px}
+button:first-child{background:#fbcfdc;color:#4b0c1f}button:hover{box-shadow:inset 0 0 18px #f3658f77}
+@media(max-height:550px){header{top:2%}small,footer span{display:none}nav{margin:0 auto}button{padding:6px 14px}}
+
+#gift{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);width:min(65vw,48vh);height:min(63vw,46vh);padding:0;background:none;box-shadow:none}
+#gift svg{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(184px,48vw,39vh);height:auto;border:1px solid #fac2d280;border-radius:100px;background:#470f1faa;filter:none;box-shadow:0 0 26px #f1518044,inset 0 0 18px #f1578440;transition:.3s}
+#gift g{filter:drop-shadow(0 0 4px #f4769b)}
+#gift:hover svg{background:#79273fcc;box-shadow:0 0 34px #f36e9588}
+footer[hidden]{display:none}
+
+#tools{position:fixed;right:14px;top:16px;pointer-events:auto;letter-spacing:0;text-align:right}
+#tools button,dialog{background:#340c18eb;color:#fcdbe5;border:1px solid #f68fad60}
+#tools button{margin-left:4px}
+#status{display:block;margin-top:5px;max-width:230px;text-shadow:0 1px 4px black}
+dialog{border-radius:24px;padding:27px;width:min(360px,90vw);text-align:center;line-height:1.9;box-shadow:0 0 60px #f046784a}
+dialog::backdrop{background:#1b020999;backdrop-filter:blur(5px)}
+dialog h2{font:italic 26px Georgia;color:white}
+dialog button{background:#fbcedb;color:#411421}
+#heart{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-shadow:0 0 16px #f15381;font:italic 26px Georgia;white-space:nowrap;opacity:0}
+@media(max-width:800px){#tools{top:15%;right:6px}#tools button{padding:7px;font-size:11px}#status{max-width:105px}}
+</style>
+<canvas aria-label="暖粉粒子圣诞树"></canvas>
+<header><svg viewBox="0 0 358 104" aria-label="Merry Christmas for you" fill="none" stroke="#fef5f8" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(23 4) skewX(-23)">
+<path d="M-8 21 C-3 38 -25 25 -6 13 C7 4 19 3 14 14 L5 44 Q15 18 28 8 L24 43 Q35 13 47 7 C45 22 36 62 54 36 Q66 22 58 26 C48 31 50 56 69 31 L69 43 Q74 21 81 29 Q82 34 87 30 L86 43 Q92 21 98 30 L102 29 Q98 56 115 28 L113 50 C110 74 88 54 119 42 L132 31"/>
+<path d="M162 20 C184 -10 124 8 138 39 Q146 52 164 32 C187 -12 162 1 161 44 Q176 14 174 37 Q173 50 186 29 L185 43 Q193 20 198 30 L203 29 Q198 54 218 26 Q221 49 208 41 L228 31 L234 13 Q218 66 242 28 L241 43 Q254 13 252 43 Q267 13 263 39 Q264 46 272 35"/>
+<path d="M285 30 C276 16 260 62 286 29 Q282 56 302 26 Q306 49 292 41 C311 38 334 12 329 26 Q327 33 319 32 M221 24 L247 21 M206 19 l.4 -1"/>
+</g>
+<g transform="translate(145 54) scale(.69) skewX(-23)">
+<path d="M-6 32 Q28 7 13 5 Q4 7 5 51 Q3 67 0 50 L18 31 C13 53 37 39 29 27 Q19 23 23 30 Q34 36 39 29 L38 43 Q44 21 54 30 M65 28 Q60 58 79 28 L77 50 C73 74 51 54 84 41 L92 30 C85 54 111 40 103 27 Q91 24 97 31 Q106 36 114 28 Q109 57 128 28 C124 58 173 11 162 31 Q159 37 151 34"/>
+</g></svg></header>
+<button id="gift"><svg viewBox="0 0 184 58" aria-hidden="true"><text id="tag" x="92" y="38" text-anchor="middle" fill="#fef5f8" style="font:italic 26px 'Segoe Script','Snell Roundhand','Brush Script MT',cursive;filter:drop-shadow(0 0 4px #f4769b)"></text></svg></button>
+<svg id="caption" aria-label="take it all in" viewBox="0 0 257 62" style="position:fixed;left:50%;transform:translateX(-50%);width:clamp(145px,25vh,245px);height:auto;pointer-events:none;filter:drop-shadow(0 0 5px #f47c9f)">
+<g transform="translate(24 4) skewX(-23)">
+<path d="M-7 35 L7 18 L8 9 Q-6 66 22 30 M-4 23 L18 20 M34 28 C28 18 9 57 34 28 Q30 56 47 30 C61 2 47 -4 45 28 L43 44 Q54 18 60 27 Q63 34 47 36 Q55 55 69 32 Q80 21 74 26 C63 29 63 56 86 30"/>
+<path d="M96 28 Q89 59 112 23 L115 10 Q102 66 130 30 M99 18 l.5 -1 M104 23 L125 20"/>
+<path d="M149 29 C140 17 124 61 149 28 Q146 55 162 28 C181 -6 161 3 159 34 Q158 53 177 28 C197 -6 177 4 174 35 Q172 52 193 28"/>
+<path d="M201 28 Q193 57 215 28 L213 43 Q230 13 226 37 Q224 49 245 27 M204 18 l.4 -1"/>
+</g></svg>
+<dialog id="invite" aria-labelledby="ask"><div style="font:italic 24px Georgia;color:#f8acc2"></div><p id="ask" style="font-size:17px">想看看我给你写的贺卡吗？</p><button id="readCard">想看</button>　<button id="later" style="background:transparent;color:#f9cad8;border:1px solid #f29bb466">等一下</button></dialog>
+<style>
+#card{width:min(690px,95vw);padding:0;background:#fef6f8;border-radius:12px;color:#552c3a;overflow:hidden;max-height:94dvh}
+#card[open]{animation:unfold .65s ease-out}
+@keyframes unfold{from{opacity:0;transform:perspective(800px) rotateX(-25deg) scale(.83)}}
+#paper{position:relative;max-height:calc(92dvh - 60px);overflow:auto;text-align:left;background:linear-gradient(120deg,#fffbfc,#fff0f5);padding:34px 8% 28px;scrollbar-width:thin;overscroll-behavior:contain}
+#paper:focus{outline:none}#letter{font:clamp(17px,2.7vw,20px)/1.82 STZhongsong,"华文中宋",SimSun,"宋体","Songti SC","Noto Serif CJK SC",serif;filter:url(#press);text-shadow:.35px .24px #511e2d95;user-select:text;overflow-wrap:anywhere}
+#letter p{margin:0 0 .54em}
+#letter p:first-child,#letter p:nth-last-child(-n+2){font:1.08em/1.4 STZhongsong,"华文中宋",SimSun,"Songti SC",serif;margin:0;text-align:right}
+#letter p:first-child{text-align:left}
+#letter span{display:inline-block;vertical-align:top;white-space:pre}
+#hat{position:absolute;right:4%;top:8px;width:96px;height:80px;cursor:auto}
+#actions{display:flex;justify-content:center;gap:6px;padding:8px 0;background:#f6e4e9}
+#actions button{background:transparent;color:#602c3b}
+#actions button:last-child{background:#612939;color:white}
+#wishes{padding:22px;text-align:left}
+#wishes h2{text-align:center}
+#entry{display:flex;gap:8px}
+#entry input{flex:1;min-width:0;font:16px system-ui;padding:10px 12px;background:#ffffff0c;border:1px solid #fbccda70;border-radius:16px;color:white}
+#recent{background:#ffffff0b;padding:8px 14px;border-radius:14px;margin-top:8px}
+#recent button,#list button{background:none;color:#fde6ed;text-align:left;display:block;padding:6px 0;width:100%;overflow-wrap:anywhere;font-size:15px}
+#recent button:before{content:'◷　';color:#d290a3}
+#list{max-height:30dvh;overflow:auto}
+#list button{border-bottom:1px solid #ffffff24}
+#wishes small{color:#e69ab0}
+#wishes menu{display:flex;justify-content:space-between;padding:0;margin-bottom:0}
+#wishes menu button{background:#4b1525;color:white}
+#remove{color:#ffc6ca!important}
+#tools #wishBtn{background:#fac2d2;color:#4c1525}
+@media(max-width:800px){#tools{display:grid;gap:4px;justify-items:end}#tools button{min-width:46px}#hat{width:76px;height:64px}}
+</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><filter id="press" x="-2%" width="104%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.25" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<dialog id="card" aria-label="圣诞贺卡">
+<div id="paper"><canvas id="hat" width="240" height="200"></canvas><article id="letter"></article></div>
+<div id="actions"><button id="skip">看全文</button><button id="rewrite">重播</button><button id="savePNG">存为图片</button><button id="fold">收起</button></div>
+</dialog>
+<dialog id="wishes" aria-label="许愿清单">
+<h2>Make a wish</h2>
+<form id="entry"><input id="wishText" placeholder="写下一个小愿望…" required maxlength="80" autocomplete="off" aria-label="愿望"><button id="sendWish">许愿</button></form>
+<div id="recent"><small>历史记录</small><button></button><button></button></div>
+<p><small id="localNote">我的愿望 · 仅保存在此浏览器</small></p><div id="list"></div>
+<menu><button id="remove" hidden>删除</button><button id="newWish">新愿望</button><button id="exportList">导出</button><button id="done">关闭</button></menu>
+</dialog>
+
+<style>
+#tools{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+#tools button{margin:0;text-align:left;padding:10px 15px;letter-spacing:.03em}
+#tools button:hover{background:#6f273c}
+#status{max-width:125px}
+#guide{width:min(510px,95vw);padding:18px;max-height:90dvh}
+#guide table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+#guide th,#guide td{border-bottom:1px solid #f9b1c630;padding:6px 3px}
+#guide th{color:#f7abc1}
+#guide summary{cursor:pointer;color:#f9bacc}
+#guide img{width:100%;border-radius:10px}
+#musicBtn{position:fixed;left:15px;top:16px;background:#340c18da;color:#fcdbe5;border:1px solid #f68fad60;pointer-events:auto}
+#music button{margin:4px}
+#songs{display:grid;text-align:left}
+#songs button{background:#521b2b;color:#ffdee8;text-align:left}
+#songs button.selected{background:#fac2d2;color:#400d1c}
+#music input{vertical-align:middle;max-width:65%}
+#music small{display:block;color:#ebbbc9}
+@media(max-width:800px){#tools button{font-size:11px;padding:7px 9px}#musicBtn{top:15%;left:6px;padding:7px;font-size:11px}}
+
+#paletteBtn{position:fixed;left:15px;top:64px;pointer-events:auto;background:#340c18da;border:1px solid #f68fad60}
+#palette button{margin:4px}
+#choices{display:grid;grid-template-columns:1fr 1fr}
+#choices button{background:#441825;color:white;border:1px solid transparent}
+#choices button[aria-pressed=true]{border-color:white}
+#tint{vertical-align:middle;background:none;border:none;width:60px;height:38px}
+@media(max-width:800px){#paletteBtn{top:calc(15% + 38px);left:6px;padding:7px;font-size:11px}}
+</style>
+<dialog id="palette"><h2>Tree lights</h2><div id="choices"></div><p><label>自选树色　<input id="tint" type="color"></label></p><button id="original">恢复暖粉</button><button id="finishColor">完成</button></dialog>
+<dialog id="guide"><h2>Hand gestures</h2>
+<p>可以按照 step 1 → 2 → 3 → 4 操作~~~</p>
+<table><thead><tr><th>手势</th><th>触发效果</th></tr></thead><tbody>
+<tr><td>✊ 握拳</td><td>星云聚合成圣诞树</td></tr>
+<tr><td>🖐️ 张开手掌</td><td>圣诞树散开成星云</td></tr>
+<tr><td>👋 移动手掌</td><td>星云跟随手掌移动</td></tr>
+<tr><td>☝️ 伸出食指</td><td>左右控制圣诞树旋转</td></tr>
+<tr><td>🤏 捏合</td><td>选中愿望礼盒或点亮星光</td></tr>
+<tr><td>🫶 双手比心</td><td>触发圣诞祝福</td></tr>
+<tr><td>👇👇 双手向下</td><td><b>收到贺卡邀请</b></td></tr>
+</tbody></table>
+<p>双手入镜，各伸出拇指和食指，食指朝下保持半秒。<br>视频仅在本机处理。不开相机也能直接看贺卡、许愿。</p>
+
+<button onclick="this.closest('dialog').close()">知道了</button></dialog>
+<dialog id="music"><h2>Christmas Playlist</h2><p id="playing"></p><div id="songs"></div>
+<p><button id="prev">上一首</button><button id="playSong">播放</button><button id="next">下一首</button></p>
+<label>音量 <input type="range" min="0" max="1" step=".01" value=".55" id="volume"></label>
+<p><button id="mute">静音</button><button id="repeat">列表循环</button></p>
+<small id="musicNote">可选择本机音乐，刷新后需重新选择。</small>
+<input id="audioFiles" type="file" accept="audio/*" multiple hidden>
+<button id="importSongs">导入音乐</button><button id="closeMusic">收起</button></dialog>
+
+<div id="heart"></div>
+<footer hidden><button id="paletteBtn">✧ 配色</button><button id="musicBtn">♫ 音乐</button><div id="tools"><button id="tips">step1：说明</button><button id="camera">step2：开启手势</button><button id="post">step3：贺卡</button><button id="wishBtn">step4：许愿</button><output id="status" aria-live="polite"></output></div><nav><button id="burst">✧　散开星云</button><button id="pause">暂停</button><button id="reset">复位</button><button id="again">重播</button></nav><span>拖动旋转　·　滚轮或双指缩放</span></footer>
+<script>window.giftConfig={
+id:"lulaoshi-pink-2026",recipient:"陆老师",greeting:"Dear 陆老师",
+paragraphs:[
+"很高兴在还是学生的生涯遇见你，我们一起创造了专属港硕的美好回忆～",
+"在我眼里你一直是个细腻善良又很会共情的小女孩，有着察觉细微情绪的能力，也有一种让人相处起来很舒服的温柔。只是我希望有时候，你也能把这份细腻和善意多分给自己一点。",
+"圣诞节就快过啦，我还记得我俩第一次见面在7101课堂上的场景，作为我在港大主动认识的第一个朋友，希望wuli小蝴蝶能继续适应社会，从容应对，如果上班不开心的话，就打开我这封信看一看吧～"
+],closing:"merry Christmas and best wishes for you💗",sender:"",
+wishes:["万事胜意","心想事成"],
+songs:[{title:"圣诞快乐劳伦斯先生",file:"song0.mp3"},{title:"TT (Korean Ver.) - TWICE",file:"song1.mp3"}]
+};</script><script>
+const cfg=window.giftConfig,ns='winter:'+cfg.id+':'+cfg.recipient+':';
+const tag=document.getElementById('tag');
+tag.textContent='for '+cfg.recipient;
+if(tag.getComputedTextLength()>158){tag.setAttribute('textLength','158');tag.setAttribute('lengthAdjust','spacingAndGlyphs')}
+document.getElementById('gift').ariaLabel=tag.textContent+'，打开礼盒';
+document.querySelector('#invite div').textContent='✧　'+tag.textContent+'　✧';
+document.querySelectorAll('#recent button').forEach((b,i)=>b.textContent=cfg.wishes[i]);
+document.title='Merry Christmas · '+cfg.recipient;
+'use strict';
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),{sin,cos,sqrt,PI}=Math,tau=2*PI;
+let seed=2525;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const makeSprites=colors=>colors.map(color=>{
+ const c=document.createElement('canvas');c.width=c.height=64;
+ const g=c.getContext('2d'),a=g.createRadialGradient(32,32,0,32,32,32);
+ for(const [r,k] of [[0,'ff'],[.15,'ff'],[.21,'91'],[.45,'29'],[1,'00']])a.addColorStop(r,color+k);
+ g.fillStyle=a;g.fillRect(0,0,64,64);return c
+});
+const sprites=makeSprites(['#ef396b','#FF6B90','#FF9FB5','#fff4f7','#ffd1de','#f4749a','#f8abc2']);let treeLights=sprites;
+const particles=[],snow=[];
+function add(r,a,y,color,size){
+ const u=rnd()*2-1,b=rnd()*tau,d=.34*Math.pow(rnd(),.24),l=d*sqrt(1-u*u);
+ particles.push({x:r*cos(a),z:r*sin(a),y:y-.5,X:l*cos(b),Y:d*u,Z:l*sin(b),color,size,phase:rnd()*tau})
+}
+// Branches share a stem, then curve downward into luminous sprays.
+for(let i=0;i<185;i++){
+ const h=(i+3)/188,a=i*2.39996,R=(.032+.374*h)*(.78+.22*rnd());
+ for(let j=0;j<28+54*h;j++){
+  const t=sqrt(rnd()),f=rnd()-.5,r=R*t;
+  const y=h*.79+.01+h*(.19*t*t+.09*f+.025*sin(t*12+a))+rnd()*.022;
+  const color=rnd()<.012?4:t<.62?0:rnd()<.65?1:rnd()<.82?2:3;
+  add(r,a+f*.41+.24*t+sin(t*14)*.04,y,color,color===4? .024:.005+rnd()**3*.015)
+ }
+}
+for(let i=0;i<1500;i++){
+ const h=i/1499;
+ add((.022+.398*h)*Math.min(1,h*18)+rnd()*.006,h*26,-.017+h*.96+(rnd()-.5)*.016,i%12===0?4:i%3?3:2,.007+rnd()*.012);particles[particles.length-1].ribbon=h
+}
+for(let i=0;i<1350;i++)snow.push([rnd(),rnd(),rnd()**3,rnd()*tau]);
+
+// Generate variable-width nib outlines, splitting at pen lifts.
+const strokes=[...document.querySelectorAll('svg path')].flatMap((source,i)=>{
+ const lines=source.getAttribute('d').split(/(?=M)/).map(d=>{
+  const path=source.cloneNode();source.before(path);path.setAttribute('d',d);
+  const n=Math.ceil(path.getTotalLength()*2),left=[],right=[];
+  for(let j=0;j<=n;j++){
+   const p=path.getPointAtLength(j/2),a=path.getPointAtLength(j/2-.65),b=path.getPointAtLength(j/2+.65);
+   const angle=Math.atan2(b.y-a.y,b.x-a.x);
+   const r=(.51+1.55*Math.max(0,Math.sin(angle))**1.6)*Math.min(1,.35+j/9,.35+(n-j)/9);
+   for(const sign of [1,-1]) (sign===1?left:right).push((p.x+sign*r*Math.sin(angle)).toFixed(2)+','+(p.y-sign*r*Math.cos(angle)).toFixed(2))
+  }
+  path.setAttribute('fill','#fef6f8');path.setAttribute('stroke','none');path.setAttribute('d','');
+  return {path,left,right,n,sub:i===3,gift:false,caption:!!path.closest("#caption")}
+ });
+ source.remove();return lines
+});
+for(const sub of [false,true]){
+ const group=strokes.filter(s=>!s.gift&&!s.caption&&s.sub===sub),total=group.reduce((a,s)=>a+s.n,0);
+ let t=sub?3.86:.42;
+ for(const s of group){s.start=t;s.duration=(sub?2.45:3.16)*s.n/total;t+=s.duration}
+}
+const caption=document.getElementById('caption');
+const words=strokes.filter(s=>s.caption);
+let elapsedInk=0;
+for(const s of words){s.start=elapsedInk;s.duration=s.n/650;elapsedInk+=s.duration}
+const clamp=x=>Math.max(0,Math.min(1,x));
+const dust=[];
+for(let i=0;i<480;i++){
+ const a=(i%10)*PI/5-PI/2,b=a+PI/5,q=i%2?.42:1,v=rnd(),d=i<190?1:sqrt(rnd());
+ dust.push([d*((1-v)*q*cos(a)+v*(1.42-q)*cos(b)),d*((1-v)*q*sin(a)+v*(1.42-q)*sin(b)),rnd()])
+}
+const sky=document.createElement('canvas');sky.width=1800;sky.height=1100;
+const g=sky.getContext('2d');
+for(let i=0;i<3600;i++){
+ g.fillStyle='rgba(255,213,227,'+(.12+.6*rnd())+')';g.fillRect(rnd()*1800,rnd()*1100,1+rnd(),1+rnd())
+}
+g.transform(1,0,-.46,1,0,0);
+for(let j=0;j<2;j++)for(let x=0;x<2200;x++){
+ const y=420+85*sin(x*.006+j)+24*sin(x*.015)+11*sin(x*.032)+j*45;
+ const a=g.createLinearGradient(0,y-230-140*rnd(),0,y+32);
+ a.addColorStop(0,'transparent');a.addColorStop(.65,j?'#a43572':'#c94170');a.addColorStop(.88,j?'#FF6B90':'#FF9FB5');a.addColorStop(1,'transparent');
+ g.globalAlpha=(.035+.22*rnd()**3)*(.65+.35*sin(x*.021));g.fillStyle=a;g.fillRect(x,y-410,2,450)
+}
+let W,H,S,C,time=0,angle=0,zoom=1,target=0,mix=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gift=document.querySelector('#gift'),footer=document.querySelector('footer');
+let intro=-2.35,waiting=true;
+const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const box=[],lid=[];
+function dots(layer,x,y,w,h,n){
+ for(let i=0;i<n;i++){
+  const u=rnd(),v=rnd(),edge=Math.min(u*w,(1-u)*w,v*h,(1-v)*h)<2;
+  layer.push([x+w*u,y+h*v,Math.abs(x+w*u)<13?3:edge?2:rnd()<.8?0:1,rnd()])
+ }
+}
+dots(box,-88,-23,176,111,4700);
+dots(lid,-98,-53,196,28,1800);
+for(let i=0;i<1500;i++){
+ const t=rnd()*tau,b=sin(t),w=1+.13*(rnd()-.5);
+ lid.push([65*b*w,-54-38*b*b*w-30*b*cos(t)*w,rnd()<.6?3:2,rnd()])
+}
+function present(){
+ const t=intro+2.35,lift=smooth(t/.85),fade=1-smooth((t-.72)/.75);
+ ctx.save();ctx.translate(0,-H*.056+4*sin(time*2));ctx.scale(S/460,S/460);
+ ctx.globalAlpha=.6*fade;ctx.drawImage(sprites[0],-200,-205,400,400);
+ ctx.drawImage(sprites[1],-132,75,264,52);
+ for(const layer of [box,lid]){
+  ctx.save();
+  if(layer===lid){ctx.translate(-120*lift,-98*lift);ctx.rotate(-.65*lift)}
+  for(const [x,y,c,p] of layer){
+   const z=3+8*p*p;
+   ctx.globalAlpha=fade*(c<2?.69:1)*(.52+.33*sin(time*2+p*40))*(layer===lid?1-lift*.95:1);
+   ctx.drawImage(sprites[c<2?5+c:c],x-z/2,y-z/2,z,z)
+  }
+  ctx.restore()
+ }
+ ctx.restore()
+}
+gift.onclick=()=>{waiting=false;gift.hidden=true;if(paused){intro=9;footer.hidden=false}};
+
+function resize(){
+ W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio);
+ cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ S=Math.min(W*1.04,H<=550?H*.60:Math.min(H*.62,(H-180)*.79));C=H*.506
+}
+resize();onresize=resize;
+function spark(x,y,r,color){
+ ctx.fillStyle=color;ctx.beginPath();
+ for(let i=0;i<8;i++){const a=i*PI/4,l=i%2?r*.13:r;ctx.lineTo(x+l*cos(a)*.72,y+l*sin(a))}
+ ctx.fill()
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.85;ctx.drawImage(sky,-W*.03+W*.02*sin(time*.13),0,W*1.06,H);
+ const captionTime=items.length&&!waiting&&intro>=4.37?(paused?10:flight?time-flight.start-1.38:intro-4.37):-2;
+ caption.style.opacity=1-mix;
+ caption.style.bottom=(H*.03+(H<=550?40:83))+'px';
+ for(const s of strokes){
+  const count=Math.floor((s.n+1)*(s.gift?1:clamp(((s.caption?captionTime:intro)-s.start)/s.duration)));
+  if(s.count===count)continue;
+  s.count=count;
+  s.path.setAttribute('d',count?'M'+s.left.slice(0,count).concat(s.right.slice(0,count).reverse()).join(' ')+'Z':'');
+ }
+ const h=1-clamp(intro/(5.6/1.28));
+
+ for(const [x,y,s,p] of snow){
+  const X=x*W+12*sin(p+time*.32),Y=(y*H+time*(2+21*s))%H;
+  ctx.globalAlpha=.18+.48*s+.13*sin(time+p);
+  if(s>.962)spark(X,Y,3+s*3,'#f8adc3');
+  else {ctx.fillStyle='#fac7d6';ctx.beginPath();ctx.arc(X,Y,.48+1.3*s,0,tau);ctx.fill()}
+ }
+ const scale=S*zoom*(1-.105*clamp(captionTime+1.38)),A=cos(angle),B=sin(angle),m=mix*mix*(3-2*mix),k=1-m;
+ ctx.save();ctx.translate(W/2+offsetX*m,C+offsetY*m);
+ if(intro<-.85)present();
+ if(waiting){ctx.restore();return}
+ const join=smooth((intro+1.15)/1.15),light=smooth((intro+2.22)/.48);
+ ctx.globalAlpha=.42*k*join;
+ ctx.drawImage(treeLights[0],-scale*.51,scale*.436,scale*1.02,scale*.17);
+ if(intro>=0)for(const p of particles){
+  const reveal=p.ribbon!==undefined?clamp((p.ribbon-h)*120+1):clamp((p.y+.555-h*1.11)*14);
+  if(!reveal)continue;
+  const x=k*p.x+m*p.X,z=k*p.z+m*p.Z,depth=x*B+z*A;
+  const f=scale/(1-depth*.26),X=(x*A-z*B)*f,Y=(k*p.y+m*p.Y+depth*.025+.004*sin(time*1.4+p.y*5))*f;
+  const pulse=sin(p.phase+time*2),size=p.size*f*(1+.14*pulse);
+  ctx.globalAlpha=reveal*Math.max(.045,Math.min(1,(.54+depth*1.45+.17*pulse)*(p.color===0?.62:1)));
+  ctx.drawImage(treeLights[p.color],X-size/2,Y-size/2,size,size);
+  if(p.color===4&&pulse>.78)spark(X,Y,size*.57,'#ffdd96')
+ }
+ const orbit=h*26+angle,rad=(.022+.398*h)*clamp(h*18),depth=rad*sin(orbit),f=scale/(1-depth*.26);
+ const rise=smooth((intro+2.35)/1.25);
+ ctx.translate(join*rad*cos(orbit)*f+sin(join*PI)*S*.14,join*(-.517+.96*h+depth*.025)*f-(1-join)*(H*.056+S*(.06+.19*rise)));
+ const flash=Math.pow(Math.max(0,cos((time-1.2)*1.85)),18);
+ ctx.scale(light,light);
+ ctx.rotate(h*2*PI);
+ const r=scale*(.059+.002*sin(time*2));
+ ctx.globalAlpha=k*light*flash*.75;
+ ctx.drawImage(sprites[2],-3*r,-3*r,6*r,6*r);
+ spark(0,0,1.55*r,'#fde4eb');
+ ctx.globalAlpha=(.48+.35*flash)*k;ctx.drawImage(sprites[1],-2*r,-2*r,4*r,4*r);
+ for(const [x,y,v] of dust){
+  ctx.globalAlpha=k*(.54+.4*sin(time*3+v*18));
+  const d=r*(.095+.135*v);
+  ctx.drawImage(sprites[v>.4?3:2],r*x-d/2,r*y-d/2,d,d)
+ }
+ ctx.restore();drawGifts(scale,m)
+}
+const hands=new Map(),burst=document.querySelector('#burst'),pause=document.querySelector('#pause');
+function state(v){intro=8;target=v;burst.textContent=v?'✧　聚合成树':'✧　散开星云';if(paused)mix=v}
+function label(){pause.textContent=paused?'继续':'暂停'}
+label();burst.onclick=()=>state(1-target);pause.onclick=()=>{paused=!paused;if(paused)mix=target;label()};
+document.querySelector('#reset').onclick=()=>{zoom=1;angle=0;state(0)};
+document.querySelector('#again').onclick=()=>{state(0);flight=null;mix=0;intro=-2.35;waiting=true;gift.hidden=false;footer.hidden=true;time=angle=0;zoom=1;paused=false;label()};
+function magnify(v){zoom=Math.max(.55,Math.min(1.65,zoom*v))}
+cv.onwheel=e=>{e.preventDefault();if(intro<0)return;magnify(Math.exp(-e.deltaY*.001))};
+cv.onpointerdown=e=>{if(intro<0)return;cv.setPointerCapture(e.pointerId);hands.set(e.pointerId,e)};
+cv.onlostpointercapture=e=>hands.delete(e.pointerId);
+cv.onpointermove=e=>{
+ const prev=hands.get(e.pointerId);if(!prev)return;
+ if(hands.size===1)angle+=(e.clientX-prev.clientX)*.012;
+ else{
+  const other=[...hands.values()].find(v=>v.pointerId!==e.pointerId);
+  const dist=v=>Math.max(1,Math.hypot(v.clientX-other.clientX,v.clientY-other.clientY));
+  magnify(dist(e)/dist(prev))
+ }
+ hands.set(e.pointerId,e)
+};
+let last=0,signature='';
+function frame(now){
+ const dt=Math.min(.06,(now-last)/1000);last=now;
+ if(!paused){if(!waiting)intro+=dt;if(intro>=0)footer.hidden=false;time+=dt;if(!hands.size&&active!=="point")angle+=dt*.145;mix+=(target-mix)*(1-Math.exp(-dt*(target?4:7)))}
+ const key=[revision,W,H,waiting,intro,time,angle,zoom,mix,offsetX,offsetY].join();
+ if(key!==signature){draw();signature=key}
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+const byId=id=>document.getElementById(id);
+const camera=byId('camera'),note=byId('status'),card=byId('card'),guide=byId('guide');
+const invite=byId('invite');
+byId('later').onclick=()=>invite.close();
+byId('readCard').onclick=()=>{invite.close();openLetter()};
+byId('post').onclick=()=>openLetter();
+byId('tips').onclick=()=>guide.showModal();
+const video=document.createElement('video');
+video.muted=true;video.playsInline=true;
+let offsetX=0,offsetY=0,active='',candidate='',since=0,previousX=null;
+let running=false,session=0,enginePromise,loop,missing=0,lastSeen=0;
+async function loadEngine(){
+ const {HandLandmarker}=await import(new URL('vision_bundle.mjs',document.baseURI).href);
+ return HandLandmarker.createFromOptions({wasmLoaderPath:new URL('./vision_wasm_internal.js',document.baseURI).href,wasmBinaryPath:new URL('./vision_wasm_internal.wasm',document.baseURI).href},
+ {baseOptions:{modelAssetPath:new URL('./hand.task',document.baseURI).href},runningMode:'VIDEO',numHands:2,minTrackingConfidence:.5});
+}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function describe(p){
+ const d=(a,b)=>distance(p[a],p[b]),size=Math.max(.001,d(0,9),d(5,17));
+ const fingers=[8,12,16,20].map(i=>d(i,0)>d(i-2,0)+.26*size&&d(i,i-3)>.57*size);
+ const index=fingers[0]&&!fingers.slice(1).some(Boolean);
+ const thumb=d(4,5)>.55*size&&d(4,17)>d(3,17)+.09*size;
+ const down=index&&thumb&&p[8].y-p[5].y>.58*size&&Math.abs(p[8].x-p[5].x)<.72*size;
+ return {p,size,down,index,open:fingers.every(Boolean),fist:!fingers.some(Boolean)&&!thumb,pinch:d(4,8)<.29*size};
+}
+function classify(list){
+ if(!list.length)return '';
+ if(list.length===2){
+  const [a,b]=list,r=(a.size+b.size)/2;
+  if(a.down&&b.down)return 'card';
+  if(distance(a.p[8],b.p[8])<.55*r&&distance(a.p[4],b.p[4])<.55*r&&
+    a.p[4].y-a.p[8].y>.35*r&&b.p[4].y-b.p[8].y>.35*r)return 'heart';
+  return 'two'
+ }
+ const a=list[0];
+ return a.open?'open':a.fist?'fist':a.pinch?'pinch':a.index?'point':'idle'
+}
+const names={card:'双手向下 · 贺卡',heart:'比心',two:'已识别双手',open:'张掌 · 星云',fist:'握拳 · 聚合',pinch:'捏合 · 礼盒',point:'食指 · 旋转',idle:'已识别单手','':'等待手势'};
+function processHands(raw,now){
+ const list=raw.map(points=>describe(points.map(p=>({x:p.x*video.videoWidth,y:p.y*video.videoHeight}))));
+ const action=classify(list);
+ if(action!==candidate){candidate=action;since=now;previousX=null}
+ if(action)lastSeen=now;
+ if(!action&&now-lastSeen>1400&&target&&!missing){state(0);missing=1}
+ if(action)missing=0;
+ if(now-since<(['card','heart'].includes(action)?500:200))return;
+ if(active!==action){
+  active=action;note.textContent=names[action];
+  if(action==='card')invite.showModal();
+  if(action==='open'||action==='fist')state(+(action==='open'));
+  if(action==='pinch'&&selectGift((1-raw[0][8].x)*W,raw[0][8].y*H,100))return;
+  if(action==='heart'||action==='pinch'){
+   const h=byId('heart');h.textContent=action==='heart'?'♡  Merry Christmas, '+cfg.recipient:'✧  ✦  ✧';
+   h.animate([{opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{opacity:0}],1900)
+  }
+ }
+ if(action==='open'){
+  offsetX+=((.5-raw[0][9].x)*W*.56-offsetX)*.23;
+  offsetY+=((raw[0][9].y-.5)*H*.48-offsetY)*.23;
+ }
+ if(action==='point'){
+  const x=raw[0][8].x;if(previousX!==null)angle+=(previousX-x)*5;previousX=x
+ }
+}
+function stopCamera(message=''){
+ running=false;session++;clearTimeout(loop);
+ video.srcObject?.getTracks().forEach(t=>t.stop());video.srcObject=null;
+ camera.textContent='step2：开启手势';note.textContent=message;
+ active=candidate='';previousX=null;offsetX=offsetY=0;missing=0;
+}
+camera.onclick=async()=>{
+ if(running)return stopCamera();
+ if(!navigator.mediaDevices?.getUserMedia)return stopCamera('请用 Edge 或 Chrome 打开，或使用手动操作');
+ const id=++session;running=true;camera.textContent='step2：关闭手势';note.textContent='等待相机授权';
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});
+  if(id!==session){stream.getTracks().forEach(t=>t.stop());return}
+  video.srcObject=stream;
+  stream.getVideoTracks()[0].onended=()=>{if(id===session)stopCamera('相机已断开')};
+  await video.play();if(id!==session)return;
+  note.textContent='加载双手识别…';
+  const engine=await(enginePromise??=loadEngine().catch(e=>{enginePromise=null;throw e}));
+  if(id!==session)return;
+  note.textContent='等待手势';lastSeen=performance.now();
+  let last=-1;
+  function detect(){
+   if(id!==session)return;
+   try{
+    if(!paused&&!card.open&&!palette.open&&!music.open&&!wishes.open&&!invite.open&&!guide.open&&video.readyState>=2&&video.currentTime!==last){
+     last=video.currentTime;const now=performance.now();
+     processHands(engine.detectForVideo(video,now).landmarks,now)
+    }
+    loop=setTimeout(detect,70)
+   }catch(e){console.error(e);stopCamera('识别中断，可重试或手动操作')}
+  }
+  detect()
+ }catch(e){
+  if(id!==session)return;
+  console.error(e);stopCamera(e.name==='NotAllowedError'?'未获授权，可手动操作':e.name==='NotFoundError'?'未找到摄像头':'启动失败，请用 Edge 或 Chrome 重试')
+ }
+};
+addEventListener('pagehide',()=>stopCamera());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stopCamera('离开页面，相机已关闭')});
+
+const message=[cfg.greeting.replace('{name}',()=>cfg.recipient),...cfg.paragraphs,cfg.closing,cfg.sender].join('\n');
+const paper=byId('paper'),letter=byId('letter'),hat=byId('hat'),brush=hat.getContext('2d');
+const chars=[],flakes=[],segmenter=Intl.Segmenter?new Intl.Segmenter('zh',{granularity:'grapheme'}):{segment:t=>Array.from(t,segment=>({segment}))};
+let duration=0,penFrame,follow=true;
+for(const line of message.split('\n')){
+ const para=document.createElement('p');letter.append(para);
+ for(const {segment} of segmenter.segment(line)){
+  const mark=document.createElement('span');mark.textContent=segment;if(/^[，。！？、：）～~]/.test(segment)&&para.lastElementChild){
+   const group=document.createElement('b');group.style.cssText='display:inline-block;font-weight:inherit;white-space:nowrap';
+   group.append(para.lastElementChild,mark);para.append(group)
+  }else para.append(mark);
+  chars.push({mark,start:duration});duration+=/[。！？]/.test(segment)?320:/[，、：]/.test(segment)?175:68
+ }
+ duration+=220;
+}
+// A curved red cap with a snowy brim and pompom.
+for(let i=0;i<4300;i++){
+ const t=rnd(),u=rnd()-.5,brim=i>2750,ball=i>3800;
+ const a=rnd()*tau,r=19*sqrt(rnd());
+ const x=ball?196+r*cos(a):brim?104+166*u:104+90*t+146*u*(1-t);
+ const y=ball?90+r*sin(a):brim?149+t*29+32*u:149-342*t+271*t*t+32*u*(1-t);
+ flakes.push({x,y,x0:rnd()*300-30,y0:rnd()*240-20,color:brim?(rnd()<.6?'#fff':'#f0d5dd'):(rnd()<.56?'#bd1739':'#f53b4e'),r:1+rnd()*2.8})
+}
+function renderHat(t){
+ brush.clearRect(0,0,240,200);brush.globalAlpha=t;
+ for(const p of flakes){
+  brush.fillStyle=p.color;brush.beginPath();brush.arc(p.x*t+p.x0*(1-t),p.y*t+p.y0*(1-t),p.r,0,tau);brush.fill()
+ }
+}
+function finishLetter(){
+ cancelAnimationFrame(penFrame);renderHat(1);
+ for(const {mark} of chars)mark.style.clipPath='none';
+ byId('skip').disabled=true
+}
+function writeLetter(){
+ cancelAnimationFrame(penFrame);paper.scrollTop=0;follow=true;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finishLetter();
+ byId('skip').disabled=false;const start=performance.now();
+ for(const {mark} of chars)mark.style.clipPath='inset(100%)';
+ let i=0;
+ function tick(now){
+  const elapsed=now-start;
+  if(elapsed<950)renderHat(smooth(elapsed/800));else if(!i)renderHat(1);
+  while(i<chars.length){
+   const {mark,start:s}=chars[i],t=clamp((elapsed-820-s)/115);
+   if(t===1){mark.style.clipPath='none';i++;continue}
+   if(t>0){
+    mark.style.clipPath='polygon(0 0,'+(200*t)+'% 0,0 '+(200*t)+'%)';
+    if(follow&&letter.offsetTop+mark.offsetTop>paper.scrollTop+paper.clientHeight-60)paper.scrollTo({top:letter.offsetTop+mark.offsetTop-paper.clientHeight*.42,behavior:'smooth'})
+   }
+   break
+  }
+  if(i<chars.length)penFrame=requestAnimationFrame(tick);else finishLetter()
+ }
+ tick(start)
+}
+for(const type of ['wheel','touchstart','pointerdown'])paper.addEventListener(type,()=>follow=false);
+function openLetter(){card.showModal();writeLetter()}
+card.onclose=()=>cancelAnimationFrame(penFrame);
+byId('fold').onclick=()=>card.close();
+byId('rewrite').onclick=writeLetter;
+byId('skip').onclick=()=>{finishLetter();paper.scrollTop=0};
+function download(blob,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+byId('savePNG').onclick=()=>{
+ finishLetter();
+ const out=document.createElement('canvas'),g=out.getContext('2d'),ratio=3;
+ out.width=paper.clientWidth*ratio;out.height=paper.scrollHeight*ratio;g.scale(ratio,ratio);
+ const wash=g.createLinearGradient(0,0,paper.clientWidth,paper.scrollHeight);wash.addColorStop(0,'#fffbfc');wash.addColorStop(1,'#fff0f5');g.fillStyle=wash;g.fillRect(0,0,out.width,out.height);
+ g.drawImage(hat,hat.offsetLeft,hat.offsetTop,hat.clientWidth,hat.clientHeight);
+ g.shadowColor='#511e2d75';g.shadowOffsetX=.84;g.shadowOffsetY=.54;g.textBaseline='middle';g.fillStyle='#552c3a';
+ for(const {mark} of chars){
+  const style=getComputedStyle(mark);
+  g.font=style.fontStyle+' '+style.fontSize+' '+style.fontFamily;
+  g.fillText(mark.textContent,letter.offsetLeft+mark.offsetLeft,letter.offsetTop+mark.offsetTop+mark.offsetHeight*.52)
+ }
+ // Subtle irregular ink edges on the printed copy.
+ const pixels=g.getImageData(0,0,out.width,out.height),data=pixels.data;
+ for(let p=4;p<data.length-4;p+=4){
+  if(data[p]<220&&Math.random()<.24){
+   const q=p+(Math.random()<.5?-4:4);
+   for(let j=0;j<3;j++)data[p+j]=.55*data[p+j]+.45*data[q+j]
+  }
+ }
+ g.putImageData(pixels,0,0);
+ out.toBlob(blob=>download(blob,'Christmas-card.png'))
+};
+const wishes=byId('wishes'),input=byId('wishText'),recent=byId('recent'),keyName=ns+'wishes';
+let items=[],editing=-1,flight=null,hits=[],revision=0;
+function temporary(){byId('localNote').textContent='仅本次保留，请导出愿望'}
+try{
+ const saved=JSON.parse(localStorage.getItem(keyName)||'[]');
+ if(Array.isArray(saved))items=saved.filter(x=>typeof x==='string'&&x.trim())
+}catch{temporary()}
+function persist(){
+ revision++;
+ try{localStorage.setItem(keyName,JSON.stringify(items))}catch{temporary()}
+}
+function editWish(i=-1){
+ editing=i;input.setCustomValidity('');input.value=items[i]||'';recent.hidden=i>=0;
+ byId('remove').hidden=i<0;byId('sendWish').textContent=i<0?'许愿':'保存';
+ const list=byId('list');list.replaceChildren();
+ items.forEach((value,j)=>{
+  const b=document.createElement('button');b.textContent='✧  '+value;b.onclick=()=>editWish(j);list.append(b)
+ });
+ byId('exportList').disabled=!items.length;
+ if(!wishes.open)wishes.showModal();
+ input.focus()
+}
+byId('wishBtn').onclick=byId('newWish').onclick=()=>editWish();
+byId('done').onclick=()=>wishes.close();
+for(const b of recent.querySelectorAll('button'))b.onclick=()=>{input.setCustomValidity("");input.value=b.textContent;input.focus();recent.hidden=true};
+input.oninput=()=>{recent.hidden=!!input.value||editing>=0;input.setCustomValidity('')};
+byId('entry').onsubmit=e=>{
+ e.preventDefault();const value=input.value.trim();
+ if(!value){input.setCustomValidity('写下愿望再提交吧');input.reportValidity();return}
+ const i=editing<0?items.length:editing;items[i]=value;persist();
+ wishes.close();state(0);zoom=1;flight=paused?null:{i,start:time};
+};
+byId('remove').onclick=()=>{if(editing>=0&&confirm('删除这个愿望和树上的礼盒？')){items.splice(editing,1);persist();flight=null;editWish()}};
+byId('exportList').onclick=()=>download(new Blob([items.join('\r\n')],{type:'text/plain;charset=utf-8'}),'我的圣诞愿望.txt');
+function drawGifts(scale,m){
+ hits=[];if(intro<4.36||m>.92)return;
+ ctx.save();ctx.translate(W/2,C);ctx.globalCompositeOperation='source-over';
+ items.forEach((value,i)=>{
+  const h=.29+((i*.382+.32)%.6),a=angle+i*2.4+.65,r=.35*h,z=r*sin(a);
+  let x=scale*r*cos(a),y=scale*(h-.51+.07*z);
+  const t=flight?.i===i?clamp((time-flight.start)/1.38):1;
+  const color=['#f692af','#f2b0d1','#ddbdff','#ffda97'][i%4];
+  if(t<1){
+   x=x*smooth(t)+.24*scale*sin(PI*t);
+   y=y*t+.4*scale*(1-t)-scale*.4*sin(PI*t);
+   ctx.fillStyle=color;
+   for(let j=0;j<70;j++){
+    const d=(1-t)**3*scale*.22*(.4+.6*sin(j*6.7));
+    ctx.fillRect(x+d*cos(j*2.4+t*5),y+d*sin(j*2.4+t*5),2,2)
+   }
+  }
+  hits.push({i,x:W/2+x,y:C+y});
+  ctx.save();ctx.translate(x,y);ctx.globalAlpha=(1-m)*(.83+z*.45)*clamp(t*3);
+  const size=Math.max(.76,Math.min(1.25,scale/460))*(1+z*.5);ctx.scale(size,size);
+  ctx.shadowColor=color;ctx.shadowBlur=9;ctx.fillStyle=color;ctx.fillRect(-10,-5,20,16);
+  ctx.shadowBlur=0;ctx.fillStyle='#63293a';ctx.fillRect(-10,-3,20,2);
+  ctx.fillStyle=color;ctx.fillRect(-12,-8,24,5);ctx.fillStyle='white';ctx.fillRect(-2,-8,4,19);
+  ctx.lineWidth=1.7;ctx.strokeStyle='white';ctx.beginPath();ctx.moveTo(0,-8);ctx.bezierCurveTo(-14,-10,-6,-21,0,-8);ctx.bezierCurveTo(14,-10,6,-21,0,-8);ctx.stroke();ctx.restore()
+ });
+ ctx.restore()
+}
+function selectGift(x,y,limit){
+ const d=p=>Math.hypot(p.x-x,p.y-y),p=hits.slice().sort((a,b)=>d(a)-d(b))[0];
+ if(!p||d(p)>limit)return false;
+ editWish(p.i);return true
+}
+let downPos;
+cv.addEventListener('pointerdown',e=>downPos=[e.clientX,e.clientY]);
+cv.addEventListener('click',e=>{if(!waiting&&intro>4&&downPos&&Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1])<8)selectGift(e.clientX,e.clientY,24)});
+
+
+
+const player=new Audio(),music=byId('music'),picker=byId('audioFiles');
+const tracks=cfg.songs.map(t=>({title:t.title,url:t.file?new URL(t.file,location.href).href:''}));
+let current=0,slot=-1;
+player.volume=.55;
+function refreshMusic(){
+ byId('playing').textContent=(!player.paused?'正在播放 · ':tracks[current].url?'已选择 · ':'默认曲目 · ')+tracks[current].title;
+ byId('playSong').textContent=player.paused?'播放':'暂停';
+ byId('musicBtn').textContent=player.paused?'♫ 音乐':'♫ 播放中';
+ byId('songs').replaceChildren();
+ tracks.forEach(({title,url},i)=>{
+  const b=document.createElement('button');b.textContent=title+(url?'':'　＋ 选文件');b.classList.toggle('selected',i===current);
+  b.onclick=()=>choose(i);byId('songs').append(b)
+ })
+}
+function choose(i){
+ if(!tracks[i].url){slot=i;picker.multiple=false;picker.click();return}
+ current=i;
+ if(player.src!==tracks[i].url)player.src=tracks[i].url;
+ player.play().catch(e=>{if(e.name!=='AbortError'){byId('musicBtn').textContent='♫ 点此播放';byId('musicNote').textContent='请点击播放，或检查网络。'}})
+}
+picker.onchange=()=>{
+ let first=-1;
+ for(const file of picker.files){
+  let i=slot>=0?slot:tracks.findIndex(t=>!t.url);
+  if(i<0){i=tracks.length;tracks.push({title:file.name})}
+  tracks[i].title=file.name;tracks[i].url=URL.createObjectURL(file);if(first<0)first=i
+ }
+ picker.value='';refreshMusic();if(first>=0)choose(slot<0&&tracks[0].url&&!player.src?0:first)
+};
+function stepSong(direction){
+ for(let n=1;n<=tracks.length;n++){
+  const i=(current+direction*n+tracks.length)%tracks.length;
+  if(tracks[i].url)return choose(i)
+ }
+ choose(current)
+}
+byId('musicBtn').onclick=()=>music.showModal();
+byId('closeMusic').onclick=()=>music.close();
+byId('importSongs').onclick=()=>{slot=-1;picker.multiple=true;picker.click()};
+byId('playSong').onclick=()=>player.paused?choose(current):player.pause();
+byId('next').onclick=()=>stepSong(1);byId('prev').onclick=()=>stepSong(-1);
+byId('volume').oninput=e=>player.volume=Number(e.target.value);
+byId('mute').onclick=e=>{player.muted=!player.muted;e.target.textContent=player.muted?'取消静音':'静音'};
+byId('repeat').onclick=e=>{player.loop=!player.loop;e.target.textContent=player.loop?'单曲循环':'列表循环'};
+player.onplaying=player.onpause=refreshMusic;player.onended=()=>stepSong(1);
+gift.addEventListener('click',()=>{if(tracks[0].url&&!player.src)choose(0)});
+refreshMusic();
+const palette=byId('palette'),tint=byId('tint');
+const themes=[
+ ['暖粉','#ef396b','#FF6B90','#FF9FB5','#fff4f7','#ffd1de'],
+ ['红绿','#007d50','#11cf76','#8affca','#ff5042','#ff2929'],
+ ['黑金','#78400f','#ffab24','#ffe193','#fffaec','#ffbd4b'],
+ ['银河紫','#6825dd','#a859ff','#ff9bea','#fbebff','#a8dfff']
+];
+function setTheme(key){
+ const preset=themes.find(t=>t[0]===key);
+ if(!preset&&!/^#[a-f0-9]{6}$/i.test(key))return;
+ const mixWhite=q=>'#'+key.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*(1-q)+255*q).toString(16).padStart(2,'0')).join('');
+ treeLights=makeSprites(preset?preset.slice(1):[key,key,mixWhite(.46),mixWhite(.9),mixWhite(.7)]);
+ tint.value=preset?preset[2]:key;
+ for(const b of byId('choices').children)b.setAttribute('aria-pressed',b.dataset.name===key);
+ revision++;
+ try{localStorage.setItem(ns+'color',key)}catch{}
+}
+for(const [name,,color] of themes){
+ const b=document.createElement('button');b.dataset.name=name;b.innerHTML='<span style="color:'+color+'">●</span>　'+name;
+ b.onclick=()=>setTheme(name);byId('choices').append(b)
+}
+byId('paletteBtn').onclick=()=>palette.showModal();
+byId('finishColor').onclick=()=>palette.close();
+byId('original').onclick=()=>setTheme('暖粉');
+tint.oninput=()=>setTheme(tint.value);
+let savedTheme='暖粉';try{savedTheme=localStorage.getItem(ns+'color')||savedTheme}catch{}
+setTheme(savedTheme==='星蓝'?'暖粉':savedTheme);
+
+</script><template id="credits">Google MediaPipe Tasks Vision 0.10.14 · Hand Landmarker float16 v1
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</template></html>
+
+
+
+
